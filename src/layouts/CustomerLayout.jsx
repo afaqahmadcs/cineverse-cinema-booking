@@ -49,7 +49,8 @@ export default function CustomerLayout() {
               {mobileOpen ? <X size={20} /> : <Menu size={20} />}
             </button>
 
-            <Logo to={ROUTES.HOME} size="md" />
+            <Logo to={ROUTES.HOME} size="md" variant="horizontal" className="hidden sm:inline-flex" />
+            <Logo to={ROUTES.HOME} size="md" variant="compact" className="sm:hidden" />
 
             <nav aria-label="Primary navigation" className="hidden items-center gap-6 md:flex">
               {NAV_ITEMS.map((item) => (
@@ -153,7 +154,7 @@ export default function CustomerLayout() {
           <div className="grid grid-cols-1 gap-8 border-b border-outline pb-10 sm:grid-cols-2 lg:grid-cols-5">
             {/* Brand */}
             <div className="flex flex-col gap-3">
-              <Logo to={ROUTES.HOME} size="sm" />
+              <Logo to={ROUTES.HOME} size="md" variant="footer" />
               <p className="text-body-sm text-on-surface-secondary">
                 Discover cinema releases and reserve your seats online in seconds.
               </p>

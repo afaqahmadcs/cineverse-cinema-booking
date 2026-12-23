@@ -1,0 +1,86 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 354 64" fill="none" role="img" aria-label="CineVerse">
+  <defs>
+    
+    <linearGradient id="cvl-outer" x1="8" y1="8" x2="52" y2="56" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#FF2E3A"/>
+      <stop offset="48%" stop-color="#E50914"/>
+      <stop offset="100%" stop-color="#9B030B"/>
+    </linearGradient>
+    <linearGradient id="cvl-upper" x1="12" y1="6" x2="54" y2="24" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#FF4752"/>
+      <stop offset="55%" stop-color="#E50914"/>
+      <stop offset="100%" stop-color="#B0060F"/>
+    </linearGradient>
+    <linearGradient id="cvl-lower" x1="12" y1="40" x2="54" y2="54" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#6A0208"/>
+      <stop offset="52%" stop-color="#B2060F"/>
+      <stop offset="100%" stop-color="#F01622"/>
+    </linearGradient>
+    <linearGradient id="cvl-ribbon-back" x1="16" y1="16" x2="36" y2="50" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#4A0105"/>
+      <stop offset="65%" stop-color="#8A030A"/>
+      <stop offset="100%" stop-color="#C80711"/>
+    </linearGradient>
+    <linearGradient id="cvl-edge" x1="10" y1="10" x2="48" y2="30" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#FFFFFF" stop-opacity="0.34"/>
+      <stop offset="50%" stop-color="#FFFFFF" stop-opacity="0.06"/>
+      <stop offset="100%" stop-color="#FFFFFF" stop-opacity="0"/>
+    </linearGradient>
+    <linearGradient id="cvl-v-accent" x1="28" y1="22" x2="52" y2="44" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#FF3B47"/>
+      <stop offset="60%" stop-color="#D90812"/>
+      <stop offset="100%" stop-color="#7D0209"/>
+    </linearGradient>
+  
+    <linearGradient id="cvl-white" x1="0" y1="10" x2="0" y2="52" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#FFFFFF"/>
+      <stop offset="100%" stop-color="#D7D7DC"/>
+    </linearGradient>
+    <linearGradient id="cvl-red" x1="0" y1="10" x2="0" y2="52" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#FF313D"/>
+      <stop offset="52%" stop-color="#E50914"/>
+      <stop offset="100%" stop-color="#A8040C"/>
+    </linearGradient>
+  </defs>
+  <g transform="translate(0, 2) scale(0.94)">
+    
+    <!-- 1. Deep shadow back-fold along inner left spine (creates 3D curved ribbon depth) -->
+    <path d="M29.8 18.2C22.4 18.2 17.6 24.1 17.6 32C17.6 39.9 22.4 45.8 29.8 45.8L29.8 56.8C15.5 56.8 6.4 46.2 6.4 32C6.4 17.8 15.5 7.2 29.8 7.2L29.8 18.2Z"
+          fill="url(#cvl-ribbon-back)"/>
+
+    <!-- 2. Lower sweeping crimson ribbon returning outward to bottom-right cut -->
+    <path d="M20.2 42.6C23.1 45.1 26.8 46.4 31.6 46.4C37.8 46.4 42.9 44.2 46.9 40.1L54.8 47.4C48.8 53.9 40.6 57.4 31.0 57.4C22.6 57.4 15.6 54.4 10.8 48.8L20.2 42.6Z"
+          fill="url(#cvl-lower)"/>
+
+    <!-- 3. Primary folded left-to-top ribbon band (dominant unmistakable C silhouette) -->
+    <path d="M54.8 16.6C48.8 10.1 40.6 6.6 31.0 6.6C16.0 6.6 6.4 17.6 6.4 32.0C6.4 40.2 9.4 47.2 14.8 51.8L22.6 43.2C19.2 40.3 17.6 36.6 17.6 32.0C17.6 23.6 22.9 17.8 31.6 17.8C37.8 17.8 42.9 20.0 46.9 24.1L54.8 16.6Z"
+          fill="url(#cvl-outer)"/>
+
+    <!-- 4. Raised upper bevel catching studio rim light -->
+    <path d="M31.0 6.6C40.6 6.6 48.8 10.1 54.8 16.6L46.9 24.1C42.9 20.0 37.8 17.8 31.6 17.8C26.2 17.8 21.8 20.2 19.3 24.4L9.8 19.6C14.1 11.4 21.7 6.6 31.0 6.6Z"
+          fill="url(#cvl-upper)"/>
+
+    <!-- 5. Soft diagonal ribbon sheen across outer C spine -->
+    <path d="M31.0 6.6C20.2 6.6 12.1 12.6 8.4 22.1C7.0 25.7 6.4 28.8 6.4 32.0C6.4 34.4 6.7 36.8 7.3 39.0L17.9 35.6C17.7 34.4 17.6 33.2 17.6 32.0C17.6 23.6 22.9 17.8 31.6 17.8C34.4 17.8 36.9 18.3 39.2 19.2L43.2 9.4C39.4 7.5 35.3 6.6 31.0 6.6Z"
+          fill="url(#cvl-edge)"/>
+
+    <!-- 6. Subtle razor-sharp folded inner "V" ribbon prism (detached cleanly so C never looks like G) -->
+    <path d="M29.4 27.6L35.4 27.6L39.8 35.9L45.4 25.6L50.8 25.6L42.2 40.4L37.4 40.4L29.4 27.6Z"
+          fill="url(#cvl-v-accent)"/>
+
+    <!-- Subtle top highlight on upper ribbon cut -->
+    <path d="M46.9 24.1L54.8 16.6" fill="none" stroke="#FF9EA3" stroke-opacity="0.45" stroke-width="0.9" stroke-linecap="round"/>
+  
+  </g>
+  <g transform="translate(72, 2)">
+    <path d="M29.82 18.63 L28.45 16.49 L26.85 14.6 L25.04 12.99 L23.07 11.7 L20.95 10.76 L18.76 10.18 L16.52 10 L14.27 10.21 L12.08 10.82 L9.98 11.82 L8.01 13.17 L6.22 14.88 L4.63 16.89 L3.29 19.17 L2.22 21.67 L1.44 24.35 L0.96 27.13 L0.8 29.97 L0.96 32.8 L1.44 35.55 L2.22 38.16 L3.29 40.58 L4.63 42.76 L6.22 44.65 L8.01 46.22 L9.98 47.42 L12.08 48.25 L14.27 48.69 L16.52 48.74 L18.76 48.41 L20.95 47.69 L23.07 46.62 L25.04 45.22 L26.85 43.52 L28.45 41.55 L29.82 39.35 L23.01 36.9 L22.15 38.17 L21.17 39.25 L20.09 40.11 L18.94 40.73 L17.75 41.09 L16.54 41.19 L15.34 41.02 L14.18 40.59 L13.09 39.89 L12.08 38.95 L11.18 37.79 L10.42 36.42 L9.81 34.89 L9.36 33.23 L9.09 31.48 L9 29.68 L9.09 27.87 L9.36 26.09 L9.81 24.4 L10.42 22.83 L11.18 21.41 L12.08 20.18 L13.09 19.16 L14.18 18.39 L15.34 17.87 L16.54 17.62 L17.75 17.64 L18.94 17.92 L20.09 18.47 L21.17 19.27 L22.15 20.29 L23.01 21.51 Z" fill="url(#cvl-white)" fill-rule="evenodd"/>
+    <path d="M36.2 10 L44.1 10 L44.1 47 L36.2 47.46 Z" fill="url(#cvl-white)" fill-rule="evenodd"/>
+    <path d="M51.7 10 L59.5 10 L72.3 33.16 L72.3 10 L79.9 10 L79.9 45.4 L72.1 45.69 L59.3 23.02 L59.3 46.23 L51.7 46.6 Z" fill="url(#cvl-white)" fill-rule="evenodd"/>
+    <path d="M87.5 10 L110.7 10 L110.7 16.68 L95.3 16.72 L95.3 24.36 L108.3 24.26 L108.3 30.47 L95.3 30.63 L95.3 38.49 L111.1 38.24 L111.1 44.62 L87.5 45.16 Z" fill="url(#cvl-white)" fill-rule="evenodd"/>
+    <path d="M117.5 10 L126 10 L133 34.76 L140 10 L148.5 10 L137.3 44.4 L128.7 44.43 Z" fill="url(#cvl-red)" fill-rule="evenodd"/>
+    <path d="M153.7 10 L176.9 10 L176.9 16.71 L161.5 16.66 L161.5 24.22 L174.5 24.3 L174.5 30.53 L161.5 30.41 L161.5 38.18 L177.3 38.41 L177.3 44.84 L153.7 44.47 Z" fill="url(#cvl-red)" fill-rule="evenodd"/>
+    <path d="M184.9 10 L201.1 10 L201.1 10 L203.64 10.28 L206.05 11.11 L208.21 12.42 L210.01 14.16 L211.37 16.24 L212.21 18.54 L212.5 20.96 L212.21 23.36 L211.37 25.63 L210.01 27.65 L208.21 29.31 L206.05 30.53 L203.64 31.27 L201.1 31.48 L205.1 31.39 L213.7 46.05 L204.7 45.68 L196.9 31.4 L192.7 31.32 L192.7 45.26 L184.9 45.03 Z M192.7 16.42 L200.1 16.45 L200.1 16.45 L201.37 16.61 L202.55 17.07 L203.56 17.79 L204.34 18.72 L204.83 19.81 L205 20.97 L204.83 22.13 L204.34 23.2 L203.56 24.11 L202.55 24.8 L201.37 25.23 L200.1 25.36 L192.7 25.27 Z" fill="url(#cvl-red)" fill-rule="evenodd"/>
+    <path d="M244.1 16.86 L242.88 15.7 L241.23 14.77 L239.26 14.09 L237.09 13.71 L234.82 13.64 L232.59 13.92 L230.51 14.58 L228.69 15.65 L227.25 17.15 L226.3 19.11 L226.18 21.28 L227.03 23.05 L228.64 24.5 L230.8 25.71 L233.3 26.77 L235.92 27.74 L238.46 28.71 L240.7 29.76 L242.26 31.03 L243.33 32.65 L243.92 34.5 L244.01 36.46 L243.6 38.42 L242.69 40.24 L241.27 41.81 L239.33 43.03 L236.88 43.77 L233.9 43.93 L231.08 43.59 L228.62 42.9 L226.5 41.94 L224.71 40.75 L223.25 39.41 L222.1 37.96" fill="none" stroke="url(#cvl-red)" stroke-width="7.75" stroke-linecap="butt" stroke-linejoin="round"/>
+    <path d="M253.5 10 L276.7 10 L276.7 17.5 L261.3 17.32 L261.3 25.76 L274.3 26.12 L274.3 33.28 L261.3 32.74 L261.3 41.55 L277.1 42.5 L277.1 50 L253.5 48.25 Z" fill="url(#cvl-red)" fill-rule="evenodd"/>
+  </g>
+</svg>

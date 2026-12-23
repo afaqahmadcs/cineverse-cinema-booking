@@ -1,12 +1,62 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" fill="none">
-  <rect width="64" height="64" rx="14" fill="#141414" />
-  <rect x="3" y="3" width="58" height="58" rx="11" stroke="#E50914" stroke-width="3" />
-  <path
-    d="M24 19L45 32L24 45V19Z"
-    fill="#E50914"
-  />
-  <path
-    d="M17 19H21V45H17V19Z"
-    fill="#FFFFFF"
-  />
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" fill="none" role="img" aria-label="CineVerse monogram">
+  <defs>
+    <linearGradient id="cvm-outer" x1="8" y1="8" x2="52" y2="56" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#FF2E3A"/>
+      <stop offset="48%" stop-color="#E50914"/>
+      <stop offset="100%" stop-color="#9B030B"/>
+    </linearGradient>
+    <linearGradient id="cvm-upper" x1="12" y1="6" x2="54" y2="24" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#FF4752"/>
+      <stop offset="55%" stop-color="#E50914"/>
+      <stop offset="100%" stop-color="#B0060F"/>
+    </linearGradient>
+    <linearGradient id="cvm-lower" x1="12" y1="40" x2="54" y2="54" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#6A0208"/>
+      <stop offset="52%" stop-color="#B2060F"/>
+      <stop offset="100%" stop-color="#F01622"/>
+    </linearGradient>
+    <linearGradient id="cvm-ribbon-back" x1="16" y1="16" x2="36" y2="50" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#4A0105"/>
+      <stop offset="65%" stop-color="#8A030A"/>
+      <stop offset="100%" stop-color="#C80711"/>
+    </linearGradient>
+    <linearGradient id="cvm-edge" x1="10" y1="10" x2="48" y2="30" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#FFFFFF" stop-opacity="0.34"/>
+      <stop offset="50%" stop-color="#FFFFFF" stop-opacity="0.06"/>
+      <stop offset="100%" stop-color="#FFFFFF" stop-opacity="0"/>
+    </linearGradient>
+    <linearGradient id="cvm-v-accent" x1="28" y1="22" x2="52" y2="44" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#FF3B47"/>
+      <stop offset="60%" stop-color="#D90812"/>
+      <stop offset="100%" stop-color="#7D0209"/>
+    </linearGradient>
+  </defs>
+  
+    <!-- 1. Deep shadow back-fold along inner left spine (creates 3D curved ribbon depth) -->
+    <path d="M29.8 18.2C22.4 18.2 17.6 24.1 17.6 32C17.6 39.9 22.4 45.8 29.8 45.8L29.8 56.8C15.5 56.8 6.4 46.2 6.4 32C6.4 17.8 15.5 7.2 29.8 7.2L29.8 18.2Z"
+          fill="url(#cvm-ribbon-back)"/>
+
+    <!-- 2. Lower sweeping crimson ribbon returning outward to bottom-right cut -->
+    <path d="M20.2 42.6C23.1 45.1 26.8 46.4 31.6 46.4C37.8 46.4 42.9 44.2 46.9 40.1L54.8 47.4C48.8 53.9 40.6 57.4 31.0 57.4C22.6 57.4 15.6 54.4 10.8 48.8L20.2 42.6Z"
+          fill="url(#cvm-lower)"/>
+
+    <!-- 3. Primary folded left-to-top ribbon band (dominant unmistakable C silhouette) -->
+    <path d="M54.8 16.6C48.8 10.1 40.6 6.6 31.0 6.6C16.0 6.6 6.4 17.6 6.4 32.0C6.4 40.2 9.4 47.2 14.8 51.8L22.6 43.2C19.2 40.3 17.6 36.6 17.6 32.0C17.6 23.6 22.9 17.8 31.6 17.8C37.8 17.8 42.9 20.0 46.9 24.1L54.8 16.6Z"
+          fill="url(#cvm-outer)"/>
+
+    <!-- 4. Raised upper bevel catching studio rim light -->
+    <path d="M31.0 6.6C40.6 6.6 48.8 10.1 54.8 16.6L46.9 24.1C42.9 20.0 37.8 17.8 31.6 17.8C26.2 17.8 21.8 20.2 19.3 24.4L9.8 19.6C14.1 11.4 21.7 6.6 31.0 6.6Z"
+          fill="url(#cvm-upper)"/>
+
+    <!-- 5. Soft diagonal ribbon sheen across outer C spine -->
+    <path d="M31.0 6.6C20.2 6.6 12.1 12.6 8.4 22.1C7.0 25.7 6.4 28.8 6.4 32.0C6.4 34.4 6.7 36.8 7.3 39.0L17.9 35.6C17.7 34.4 17.6 33.2 17.6 32.0C17.6 23.6 22.9 17.8 31.6 17.8C34.4 17.8 36.9 18.3 39.2 19.2L43.2 9.4C39.4 7.5 35.3 6.6 31.0 6.6Z"
+          fill="url(#cvm-edge)"/>
+
+    <!-- 6. Subtle razor-sharp folded inner "V" ribbon prism (detached cleanly so C never looks like G) -->
+    <path d="M29.4 27.6L35.4 27.6L39.8 35.9L45.4 25.6L50.8 25.6L42.2 40.4L37.4 40.4L29.4 27.6Z"
+          fill="url(#cvm-v-accent)"/>
+
+    <!-- Subtle top highlight on upper ribbon cut -->
+    <path d="M46.9 24.1L54.8 16.6" fill="none" stroke="#FF9EA3" stroke-opacity="0.45" stroke-width="0.9" stroke-linecap="round"/>
+  
 </svg>

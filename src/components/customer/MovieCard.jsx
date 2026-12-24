@@ -1,17 +1,28 @@
-import { Info, Ticket } from 'lucide-react';
-import { formatCurrency } from '../../utils/formatters';
+import { ChevronDown, Play, Ticket } from 'lucide-react';
+import { cn, formatCurrency } from '../../utils/formatters';
 
 /**
- * Landscape 16:9 movie card matching Stitch `cineverse_desktop_homepage`
- * with subtle hover zoom and action panel.
+ * Image-first Netflix-style 16:9 movie card.
+ * - Clean poster presentation at rest with restrained typography.
+ * - Desktop hover expands smoothly with edge-aware transform origin and reveals
+ *   a #181818 preview drawer with circular cinema booking actions.
  */
 export default function MovieCard({
   movie,
   badgeVariant = 'none', // 'none' | 'format' | 'release'
+  edgeAlign = 'center', // 'left' | 'center' | 'right'
   onSelect,
   onBook,
 }) {
   const isUpcoming = movie.status === 'upcoming';
+  const primaryFormat = movie.formats ? movie.formats.split(' • ')[0] : null;
+
+  const originClass =
+    edgeAlign === 'left'
+      ? 'origin-left'
+      : edgeAlign === 'right'
+        ? 'origin-right'
+        : 'origin-center';
 
   const handleKeyDown = (e) => {
     if (e.key === 'Enter' || e.key === ' ') {
@@ -21,95 +32,134 @@ export default function MovieCard({
   };
 
   return (
-    <article
-      tabIndex={0}
-      role="button"
-      aria-label={`${movie.title} details`}
-      onClick={() => onSelect?.(movie)}
-      onKeyDown={handleKeyDown}
-      className="movie-card group relative aspect-video w-[240px] shrink-0 cursor-pointer overflow-hidden rounded-sm bg-surface-card transition-transform duration-card-expand ease-card-expand hover:z-20 hover:scale-[1.05] focus:z-20 focus:outline-none focus:ring-2 focus:ring-primary sm:w-[272px] md:w-[292px]"
+    <div
+      className="nf-card-wrap group/card relative shrink-0 w-[44vw] sm:w-[30.2vw] md:w-[22.7vw] lg:w-[18.1vw] focus-within:z-40 hover:z-40"
     >
-      <img
-        src={movie.poster}
-        alt={movie.title}
-        loading="lazy"
-        className="h-full w-full object-cover object-center transition-transform duration-card-expand ease-card-expand group-hover:scale-105"
-      />
+      <article
+        tabIndex={0}
+        role="button"
+        aria-label={`${movie.title} details`}
+        onClick={() => onSelect?.(movie)}
+        onKeyDown={handleKeyDown}
+        className={cn(
+          'nf-card-shell relative cursor-pointer overflow-visible rounded-[4px] bg-surface-card focus:outline-none focus-visible:ring-2 focus-visible:ring-white',
+          originClass
+        )}
+      >
+        {/* 16:9 Image Frame */}
+        <div className="relative aspect-video w-full overflow-hidden rounded-[4px] bg-surface-card lg:group-hover/card:rounded-b-none">
+          <img
+            src={movie.poster}
+            alt={movie.title}
+            loading="lazy"
+            className="h-full w-full object-cover object-center"
+          />
 
-      {/* Bottom dark gradient for crisp text contrast */}
-      <div
-        className="absolute inset-0 bg-gradient-to-t from-surface from-20% via-surface/65 via-55% to-transparent"
-        aria-hidden="true"
-      />
+          {/* Subtle bottom fade only for title watermark readability */}
+          <div
+            className="pointer-events-none absolute inset-0 bg-gradient-to-t from-black/85 via-black/15 to-transparent"
+            aria-hidden="true"
+          />
 
-      {/* Contextual top-left badge */}
-      {badgeVariant === 'format' && movie.formats && (
-        <span className="absolute left-2.5 top-2.5 rounded-sm border border-outline/70 bg-surface/90 px-2 py-0.5 text-label-sm font-semibold text-white backdrop-blur-sm">
-          {movie.formats}
-        </span>
-      )}
+          {/* Tiny authentic CineVerse monogram badge top-left (restrained Netflix N equivalent) */}
+          {!isUpcoming && badgeVariant === 'none' && (
+            <img
+              src="/assets/branding/cineverse-mark.svg"
+              alt=""
+              aria-hidden="true"
+              className="absolute left-2 top-2 h-4 w-4 opacity-95 drop-shadow"
+            />
+          )}
 
-      {badgeVariant === 'release' && movie.releaseLabel && (
-        <span className="absolute left-2.5 top-2.5 rounded-sm bg-primary px-2 py-0.5 text-label-sm font-semibold text-white shadow-sm">
-          {movie.releaseLabel}
-        </span>
-      )}
-
-      {/* Card footer metadata & hover CTAs */}
-      <div className="absolute inset-x-0 bottom-0 z-10 flex flex-col gap-1 p-3">
-        <div className="flex items-start justify-between gap-2">
-          <h3 className="font-title text-title-md font-bold leading-tight text-white line-clamp-1">
-            {movie.title}
-          </h3>
-          {movie.rating && (
-            <span className="shrink-0 rounded-sm border border-outline/80 bg-surface/75 px-1 py-0.5 text-[10px] font-semibold text-on-surface-secondary">
-              {movie.rating}
+          {/* Contextual Badges only where meaningful */}
+          {badgeVariant === 'format' && primaryFormat && (
+            <span className="absolute left-2 top-2 rounded-[2px] bg-black/75 px-1.5 py-0.5 text-[10px] font-bold uppercase tracking-wider text-white backdrop-blur-sm">
+              {primaryFormat}
             </span>
           )}
+
+          {badgeVariant === 'release' && movie.releaseLabel && (
+            <span className="absolute left-0 top-2 rounded-r-[2px] bg-primary px-2 py-0.5 text-[10px] font-bold uppercase tracking-wide text-white shadow">
+              {movie.releaseLabel.replace('Releases ', '')}
+            </span>
+          )}
+
+          {/* Minimal Title Stamp (no cluttered permanent text blocks) */}
+          <div className="absolute inset-x-0 bottom-0 px-2.5 pb-2">
+            <h3 className="truncate text-[13px] font-bold tracking-tight text-white drop-shadow-[0_2px_6px_rgba(0,0,0,0.95)] sm:text-[14px]">
+              {movie.title}
+            </h3>
+          </div>
         </div>
 
-        <p className="text-body-sm text-on-surface-secondary line-clamp-1">
-          {movie.genre} • {movie.year} • {movie.duration}
-        </p>
+        {/* Desktop Netflix Hover Popout Info Drawer */}
+        <div className="nf-card-drawer absolute inset-x-0 top-full hidden rounded-b-[4px] bg-surface-secondary px-3 pb-3 pt-2.5 shadow-[0_18px_36px_rgba(0,0,0,0.85)] lg:block">
+          <div className="flex items-center justify-between gap-2">
+            <div className="flex items-center gap-1.5">
+              <button
+                type="button"
+                aria-label={isUpcoming ? `Details for ${movie.title}` : `Book tickets for ${movie.title}`}
+                onClick={(e) => {
+                  e.stopPropagation();
+                  if (isUpcoming) onSelect?.(movie);
+                  else onBook?.(movie);
+                }}
+                className="inline-flex h-8 w-8 items-center justify-center rounded-full bg-white text-[#141414] transition-colors hover:bg-white/80"
+              >
+                <Ticket size={14} strokeWidth={2.4} />
+              </button>
 
-        <div className="card-hover-panel flex items-center gap-1.5 pt-1.5">
-          <button
-            type="button"
-            onClick={(e) => {
-              e.stopPropagation();
-              if (isUpcoming) {
+              {movie.trailerUrl && (
+                <a
+                  href={movie.trailerUrl}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  aria-label={`Watch ${movie.title} trailer`}
+                  onClick={(e) => e.stopPropagation()}
+                  className="inline-flex h-8 w-8 items-center justify-center rounded-full border border-white/50 text-white transition-colors hover:border-white hover:bg-white/10"
+                >
+                  <Play size={13} fill="currentColor" />
+                </a>
+              )}
+            </div>
+
+            <button
+              type="button"
+              aria-label={`More info about ${movie.title}`}
+              onClick={(e) => {
+                e.stopPropagation();
                 onSelect?.(movie);
-              } else {
-                onBook?.(movie);
-              }
-            }}
-            className="inline-flex flex-1 items-center justify-center gap-1 rounded-sm bg-primary px-2.5 py-1.5 text-label-sm font-bold uppercase tracking-wide text-white transition-colors hover:bg-accent-red-hover"
-          >
-            {isUpcoming ? (
-              <>
-                <Info size={13} />
-                Details
-              </>
-            ) : (
-              <>
-                <Ticket size={13} />
-                Book {movie.pricePkr ? `• ${formatCurrency(movie.pricePkr)}` : ''}
-              </>
+              }}
+              className="inline-flex h-8 w-8 items-center justify-center rounded-full border border-white/50 text-white transition-colors hover:border-white hover:bg-white/10"
+            >
+              <ChevronDown size={16} />
+            </button>
+          </div>
+
+          <div className="mt-2.5 flex flex-wrap items-center gap-1.5 text-[11px] font-medium">
+            {movie.pricePkr && (
+              <span className="font-bold text-[#46d369]">
+                {formatCurrency(movie.pricePkr)}
+              </span>
             )}
-          </button>
-          <button
-            type="button"
-            onClick={(e) => {
-              e.stopPropagation();
-              onSelect?.(movie);
-            }}
-            aria-label={`More info about ${movie.title}`}
-            className="inline-flex items-center justify-center rounded-sm bg-surface-elevated px-2.5 py-1.5 text-label-sm font-semibold text-white transition-colors hover:bg-secondary-action"
-          >
-            <Info size={14} />
-          </button>
+            {movie.rating && (
+              <span className="border border-white/35 px-1 py-[1px] text-[10px] leading-none text-[#e5e5e5]">
+                {movie.rating}
+              </span>
+            )}
+            <span className="text-[#d4d4d8]">{movie.duration}</span>
+            {primaryFormat && (
+              <span className="rounded-[2px] border border-white/30 px-1 py-[1px] text-[9px] font-semibold uppercase leading-none text-[#d4d4d8]">
+                {primaryFormat}
+              </span>
+            )}
+          </div>
+
+          <p className="mt-1.5 truncate text-[11px] text-[#bcbcc2]">
+            {movie.genre} • {movie.year}
+          </p>
         </div>
-      </div>
-    </article>
+      </article>
+    </div>
   );
 }

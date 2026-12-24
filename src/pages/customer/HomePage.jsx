@@ -23,34 +23,32 @@ export default function HomePage() {
   };
 
   return (
-    <div className="flex flex-col bg-surface">
-      {/* 1. Full-bleed Hero Banner with manual carousel controls */}
+    <div className="flex w-full min-w-0 flex-col bg-surface overflow-x-clip">
+      {/* 1. Full-bleed Netflix-style Hero Billboard */}
       <HeroBanner
         movies={HERO_MOVIES}
         onBookMovie={handleBookMovie}
         onSelectMovie={setSelectedMovie}
       />
 
-      {/* Horizontal 16:9 Movie Carousels (no fabricated Top 10 rankings) */}
-      <div className="relative z-10 flex flex-col gap-10 pb-14 pt-6 md:gap-12 md:pt-8">
-        {/* 2. Trending / Featured Movies */}
+      {/* Overlapping First Row pulls tightly into hero fade just like Netflix */}
+      <div className="relative z-20 -mt-[118px] flex min-w-0 flex-col gap-6 pb-6 sm:-mt-[168px] sm:gap-7 lg:-mt-[190px] lg:gap-7">
+        {/* 2. Trending & Featured */}
         <MovieCarousel
           id="trending-now"
           title="Trending & Featured"
-          subtitle="Standout cinema stories drawing strong audience interest"
-          actionLabel="View All"
+          actionLabel="Explore All"
           actionTo={ROUTES.MOVIES}
           movies={TRENDING_MOVIES}
           onSelectMovie={setSelectedMovie}
           onBookMovie={handleBookMovie}
         />
 
-        {/* 3. Popular Movies (no invented ranking numbers) */}
+        {/* 3. Popular Movies (no fabricated Top 10 rankings) */}
         <MovieCarousel
           id="popular-movies"
           title="Popular Movies"
-          subtitle="Guest favorites across IMAX, Dolby Atmos, and Gold Class halls"
-          actionLabel="View All"
+          actionLabel="Explore All"
           actionTo={ROUTES.MOVIES}
           movies={POPULAR_MOVIES}
           onSelectMovie={setSelectedMovie}
@@ -61,8 +59,7 @@ export default function HomePage() {
         <MovieCarousel
           id="now-showing"
           title="Now Showing"
-          subtitle="Reserve seats today across Lahore, Karachi, and Islamabad — pricing in PKR (Rs)"
-          actionLabel="All Movies"
+          actionLabel="All Showtimes"
           actionTo={ROUTES.MOVIES}
           movies={NOW_SHOWING_MOVIES}
           badgeVariant="format"
@@ -70,12 +67,11 @@ export default function HomePage() {
           onBookMovie={handleBookMovie}
         />
 
-        {/* 5. Upcoming Movies */}
+        {/* 5. Upcoming Releases */}
         <MovieCarousel
           id="upcoming-movies"
           title="Upcoming Releases"
-          subtitle="Coming soon to CineVerse screens"
-          actionLabel="Explore Catalog"
+          actionLabel="Explore All"
           actionTo={ROUTES.MOVIES}
           movies={UPCOMING_MOVIES}
           badgeVariant="release"
@@ -84,7 +80,7 @@ export default function HomePage() {
         />
       </div>
 
-      {/* Quick-View Movie Modal */}
+      {/* Movie Quick-View Modal */}
       <MovieQuickViewModal
         movie={selectedMovie}
         onClose={() => setSelectedMovie(null)}

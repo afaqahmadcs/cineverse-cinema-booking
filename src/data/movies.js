@@ -354,4 +354,6 @@ export const HERO_MOVIES = MOVIES.filter((m) => m.isHero);
 export const TRENDING_MOVIES = MOVIES.filter((m) => m.categories.includes('trending'));
 export const POPULAR_MOVIES = MOVIES.filter((m) => m.categories.includes('popular'));
 export const NOW_SHOWING_MOVIES = MOVIES.filter((m) => m.categories.includes('nowShowing'));
-export const UPCOMING_MOVIES = MOVIES.filter((m) => m.categories.includes('upcoming'));
+export const UPCOMING_MOVIES = MOVIES.filter((m) => m.categories.includes('upcoming')).sort(
+  (a, b) => new Date(a.releaseDate) - new Date(b.releaseDate)
+);
